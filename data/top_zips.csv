@@ -1,0 +1,26 @@
+Borough,Rank,ZIP code,Active inspections
+Bronx,1,10457,14299
+Bronx,2,10458,14030
+Bronx,3,10456,12168
+Bronx,4,10452,9760
+Bronx,5,10468,9420
+Brooklyn,1,11216,23608
+Brooklyn,2,11221,23081
+Brooklyn,3,11237,21117
+Brooklyn,4,11206,15553
+Brooklyn,5,11238,9123
+Manhattan,1,10029,9622
+Manhattan,2,10025,7927
+Manhattan,3,10002,7915
+Manhattan,4,10027,7914
+Manhattan,5,10009,7816
+Queens,1,11385,5675
+Queens,2,11377,2293
+Queens,3,11372,2288
+Queens,4,11368,1806
+Queens,5,11101,1547
+Staten Island,1,10301,697
+Staten Island,2,10310,340
+Staten Island,3,10302,245
+Staten Island,4,10304,243
+Staten Island,5,10303,220
