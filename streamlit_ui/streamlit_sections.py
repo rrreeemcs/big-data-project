@@ -126,8 +126,6 @@ def inspect_borough():
         )
         c2.caption(f"Table 1: Map Reduced Data for Chart 1 ({year_select})", text_alignment="center")
 
-    st.divider()
-
 # Section 2 - Active Inspections Over Time
 def inspect_year():
     st.header('Section 2: Active Inspection Analysis')
@@ -258,26 +256,70 @@ def inspect_season():
     with st.container():
         st.subheader("Chart 5: Active Inspections per Borough in each Season (2015-2025)", text_alignment="center")
         st.altair_chart(v2_chart)
+        st.caption("Chart 5 compares all boroughs across all seasons; scroll down to view one season at a time", text_alignment="center")
 
     st.divider()
 
     # Container 3 - Single Seasons per Borough
     with st.container():
         c1, c2 = st.columns(2, gap="large")
-
-
-        c1.subheader("Title of this section", text_alignment="center")
+        c1.subheader("Brooklyn Leads Across All Seasons", text_alignment="center")
+        c1.markdown("""
+            For **every season**, Brooklyn had the most active inspections, followed by Manhattan and the Bronx. This 
+            ranking of active inspections **never changes**, regardless of the season. During the warmer seasons (Spring and Summer),
+            these boroughs show minimal difference in active inspections.\n
+            
+            Queens and Staten Island have far fewer active inspections per season. Queens roughly has 6,500 to 7,100 per season while Staten Island remains under 900.\n
+            
+            **Larger boroughs** (Brooklyn, Bronx, and Manhattan) have steeper changes in active inspections based on the season. The Bronx changes the most
+            with a **19% decrease** in active inspections from Summer to Winter. This is followed by Manhattan at roughly 16% and Brooklyn, 13%. Queens changes little (under 10%).\n
+            
+            
+        """)
         selection = c1.pills("Change the Season Below", const.SEASONS, selection_mode="single", default="Spring")
         if selection:
             v3_chart, v3_df = stv.borough_season_chart(selection)
         else:
             v3_chart, v3_df = stv.borough_season_chart()
-        c1.dataframe(v3_df, height="content", row_height=50, hide_index=True)
+        c1.dataframe(
+            v3_df[["Borough", "Active Inspections"]],
+            height="content",
+            row_height=50,
+            hide_index=True,
+            column_config={
+                "Active Inspections": st.column_config.NumberColumn(
+                    format="localized"
+                )
+            }
+        )
+        c1.caption(f"Table 5: Map Reduced Data, Current Season: {selection}", text_alignment="center")
 
         c2.subheader(f"Chart 6: Active Inspections in {selection} (2015-2025)", text_alignment="center")
-        c2.altair_chart(v3_chart, height=600)
+        c2.altair_chart(v3_chart, height='stretch')
 
 # Section 4 - ZIP Code Map
 def zip_code_map():
     st.header('Section 4: Zip Code Map')
+
+    with st.container():
+        c1, c2 = st.columns(2, gap="large")
+        c1.image(const.ZIP_MAP, width='stretch')
+
+        df = stv.zip_code_df()
+        c2.dataframe(
+            df,
+            height='content',
+            row_height=50,
+            hide_index=True,
+            column_config={
+                "ZIP code": st.column_config.NumberColumn(
+                    format="%d"
+                ),
+                "Active inspections": st.column_config.NumberColumn(
+                    format="localized"
+                )
+            }
+        )
+
+
 
