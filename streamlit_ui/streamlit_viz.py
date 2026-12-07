@@ -50,7 +50,7 @@ def inspect_borough_chart(year_select=2015):
         dy=-8
     ).encode(
         text=alt.Text("Active Inspections:Q", format=","),
-        color=alt.value("white"),
+        color=alt.value("#000000"),
     )
 
     # Returns
@@ -64,7 +64,7 @@ def active_inspection_chart():
     merged_df = pd.merge(active_rate_df, active_inspection_df, on='Year')
 
     # Creating base chart
-    base_graph = alt.Chart(merged_df).encode(x=alt.X("Year:O", title=None, axis=alt.Axis(labelAngle=0)))
+    base_graph = alt.Chart(merged_df).encode(x=alt.X("Year:O", title="Year", axis=alt.Axis(labelAngle=0)))
 
     # Active Inspection Totals
     active_inspect_bar = base_graph.mark_bar(
@@ -146,13 +146,13 @@ def inspect_season_chart():
     season_df["Percent"] = season_df["Active Inspections"] / season_df["Active Inspections"].sum()
 
     # Creating chart
-    base_graph = alt.Chart(season_df).encode(
+    base_graph = alt.Chart(season_df).mark_arc().encode(
         theta=alt.Theta("Active Inspections:Q", stack=True),
         order=alt.Order("Season:N"),
         detail="Season:N"
     )
 
-    pie = base_graph.mark_arc(innerRadius=40, outerRadius=200).encode(
+    pie = base_graph.mark_arc(innerRadius=50, outerRadius=200).encode(
         color=alt.Color(
             "Season:N",
             title="Season",
@@ -163,7 +163,7 @@ def inspect_season_chart():
         tooltip=["Season:N", alt.Tooltip("Active Inspections:Q", format=",")],
     )
     labels = base_graph.mark_text(radius=100, size=25, color="black", strokeWidth=2).encode(
-        text=alt.Text("Percent:Q", format=".1%")
+        text=alt.Text("Percent:Q", format=".2%")
     )
 
     return pie+labels, season_df
@@ -178,7 +178,7 @@ def all_seasons_borough_chart():
         alt.Chart(bor_season_df)
         .mark_bar()
         .encode(
-            x=alt.X("Season:N", sort=const.SEASONS, title=None, axis=alt.Axis(labelAngle=0)),
+            x=alt.X("Season:N", sort=const.SEASONS, title="Season", axis=alt.Axis(labelAngle=0)),
             xOffset=alt.XOffset("Borough:N", sort=const.BOROUGH_ORDER),
             y=alt.Y("Active Inspections:Q", title="Active Inspections", scale=alt.Scale(domain=(0, 45000)), axis=alt.Axis(tickCount=10, format="~s")),
             color=alt.Color(
@@ -199,7 +199,7 @@ def all_seasons_borough_chart():
         dx=17
     ).encode(
         text=alt.Text("Active Inspections:Q", format=","),
-        color=alt.value("white"),
+        color=alt.value("#000000"),
     )
 
     return chart+text
@@ -218,11 +218,11 @@ def borough_season_chart(season='Spring'):
             y=alt.Y(
                 "Active Inspections:Q",
                 title="Active Inspections",
-                scale=alt.Scale(domain=(0, 45000))
+                scale=alt.Scale(domain=(0, 45000)),
+                axis=alt.Axis(tickCount=10, format="~s")
             ),
             tooltip=["Borough", alt.Tooltip("Active Inspections:Q", format=",")],
         )
-        .properties(height=600)
     )
     text = chart.mark_text(
         align="center",
@@ -230,7 +230,11 @@ def borough_season_chart(season='Spring'):
         dy=-8
     ).encode(
         text=alt.Text("Active Inspections:Q", format=","),
-        color=alt.value("white"),
+        color=alt.value("#000000"),
     )
 
     return chart+text, bor_season_df[bor_season_df["Season"] == season]
+
+# Zip Code Data
+def zip_code_df():
+    return load_data(const.ZIP_CODE_PATH)

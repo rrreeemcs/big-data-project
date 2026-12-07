@@ -3,7 +3,7 @@
 # Colors
 BASE_BAR_COLOR = '#1F4E79'
 COMBO_BAR_COLOR = '#8FB8DE'
-COMBO_LINE_COLOR = '#FFFFFF'
+COMBO_LINE_COLOR = '#000000'
 ACTIVE_COLOR = '#1B7F79'
 NOT_ACTIVE_COLOR = '#C9CED6'
 SEASON_COLOR = {
@@ -31,4 +31,5 @@ INSPECTIONS_YEAR_PATH = "data/inspections_year.csv"
 ACTIVITY_RATE_BOROUGHS_PATH = "data/activity_rate_boroughs.csv"
 INSPECTIONS_SEASON_PATH = "data/inspections_season.csv"
 BOROUGH_SEASON_PATH = "data/borough_season.csv"
+ZIP_CODE_PATH = "data/top_zips.csv"
 ZIP_MAP = "media/zipcode_map.png"

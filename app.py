@@ -32,10 +32,11 @@ if __name__ == "__main__":
     streamlit_sections.introduction()
     streamlit_sections.key_findings()
 
-    tab1, tab2, tab3 = st.tabs([
+    tab1, tab2, tab3, tab4 = st.tabs([
         'Borough Analysis',
         'Active Inspection Analysis',
         'Seasonal Analysis',
+        'ZIP Code Analysis',
     ]
     )
     with tab1:
@@ -44,4 +45,6 @@ if __name__ == "__main__":
         streamlit_sections.inspect_year()
     with tab3:
         streamlit_sections.inspect_season()
+    with tab4:
+        streamlit_sections.zip_code_map()
 
