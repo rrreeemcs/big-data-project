@@ -51,7 +51,7 @@ def key_findings():
 
         c2.metric("Peak Year of Active Inspections", 2024, border=True, help="60,517 Active Inspections")
 
-        c3.metric("Season with Lowest Active Inspections", "Winter", border=True, help="92,759 Active Inspections")
+        c3.metric("Season with Lowest Active Inspections", "Winter", border=True, help="92,759 Active Inspections (22.64%)")
 
     st.divider()
 
@@ -247,7 +247,16 @@ def inspect_season():
                 **COMBINE:** Summing the counts across each borough to get a total per season for Chart 4 and Table 4\n
                 **NOTE:** The borough-season level breakdowns are shown in Charts 5 and 6 below
             """)
-        c2.dataframe(v1_df[['Season', 'Active Inspections']], height="content", row_height=50, hide_index=True)
+        c2.dataframe(
+            v1_df[['Season', 'Active Inspections']],
+            height="content",
+            row_height=50,
+            hide_index=True,
+            column_config={
+                "Active Inspections": st.column_config.NumberColumn(
+                    format="localized"
+                )
+            })
         c2.caption("Table 4: Calculated Totals of Active Inspections per Season for Chart 4", text_alignment="center")
 
     st.divider()

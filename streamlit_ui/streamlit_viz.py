@@ -50,7 +50,7 @@ def inspect_borough_chart(year_select=2015):
         dy=-8
     ).encode(
         text=alt.Text("Active Inspections:Q", format=","),
-        color=alt.value("white"),
+        color=alt.value("#000000"),
     )
 
     # Returns
@@ -199,7 +199,7 @@ def all_seasons_borough_chart():
         dx=17
     ).encode(
         text=alt.Text("Active Inspections:Q", format=","),
-        color=alt.value("white"),
+        color=alt.value("#000000"),
     )
 
     return chart+text
@@ -230,7 +230,7 @@ def borough_season_chart(season='Spring'):
         dy=-8
     ).encode(
         text=alt.Text("Active Inspections:Q", format=","),
-        color=alt.value("white"),
+        color=alt.value("#000000"),
     )
 
     return chart+text, bor_season_df[bor_season_df["Season"] == season]
