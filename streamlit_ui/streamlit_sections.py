@@ -232,19 +232,25 @@ def inspect_season():
         c1, c2 = st.columns(2, gap="large")
 
         c1.subheader("Chart 4: Total Active Inspections by the Season (2015-2025)", text_alignment="center")
-        c1.altair_chart(v1_chart, height=600)
+        c1.altair_chart(v1_chart, height='stretch')
 
-        c2.subheader("Warmer Months Breed More Rats", text_alignment="center")
+        c2.subheader("Heightened Rat Inspections During Warmer Seasons", text_alignment="center")
         c2.markdown("""
-            Some text blah blah blah blah
+            Active inspections were at their highest in the **warmer seasons**. Summer (June, July, August) had 108,998, 
+            followed by Spring (March, April, May) with 108,324. Combined, account for roughly **53%** of all active inspections from 2015 to 2025.
+            Fall and Winter make up the remaining 47%; **Winter** had the lowest active inspections at 92,759, which was about 16,000 less than Summer.
+            The pattern in these inspections is consistent with research that links **warmer weather** to higher rat activity.
         """)
         with c2.expander(label="Map Reduce Steps", expanded=True):
             st.markdown("""
                 **MAP:** If inspection active → key = (borough, season), value = (1)\n
                 **REDUCE:** Sum up the count (1) for each unique key; e.g. (Brooklyn, Winter)\n
                 **OUTPUT:** key = (borough, season), value = (sum(1 for each unique key))\n
+                **COMBINE:** Summing the counts across each borough to get a total per season for Chart 4 and Table 4\n
+                **NOTE:** The borough-season level breakdowns are shown in Charts 5 and 6 below
             """)
         c2.dataframe(v1_df[['Season', 'Active Inspections']], height="content", row_height=50, hide_index=True)
+        c2.caption("Table 4: Calculated Totals of Active Inspections per Season for Chart 4", text_alignment="center")
 
     st.divider()
 

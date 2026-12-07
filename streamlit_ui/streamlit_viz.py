@@ -146,13 +146,13 @@ def inspect_season_chart():
     season_df["Percent"] = season_df["Active Inspections"] / season_df["Active Inspections"].sum()
 
     # Creating chart
-    base_graph = alt.Chart(season_df).encode(
+    base_graph = alt.Chart(season_df).mark_arc().encode(
         theta=alt.Theta("Active Inspections:Q", stack=True),
         order=alt.Order("Season:N"),
         detail="Season:N"
     )
 
-    pie = base_graph.mark_arc(innerRadius=40, outerRadius=200).encode(
+    pie = base_graph.mark_arc(innerRadius=50, outerRadius=200).encode(
         color=alt.Color(
             "Season:N",
             title="Season",
@@ -163,7 +163,7 @@ def inspect_season_chart():
         tooltip=["Season:N", alt.Tooltip("Active Inspections:Q", format=",")],
     )
     labels = base_graph.mark_text(radius=100, size=25, color="black", strokeWidth=2).encode(
-        text=alt.Text("Percent:Q", format=".1%")
+        text=alt.Text("Percent:Q", format=".2%")
     )
 
     return pie+labels, season_df
