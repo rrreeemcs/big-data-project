@@ -40,12 +40,12 @@ def introduction():
 def key_findings():
     with st.container():
         st.header("Key Findings")
-        st.write("Below are some key findings from the data (2015-2025).")
         c1, c2, c3 = st.columns(3, gap="large")
-        c1.metric("Most Cumulative Active Inspections", "146,374", border=True)
-        c1.write("Brooklyn had the most active rat inspections in this time frame. It lead across all seasons.")
-        c2.metric("A", 95, border=True)
-        c3.metric("A", 95, border=True)
+        c1.metric("Borough with Most Cumulative Active Inspections", "Brooklyn", border=True, help="146,374 Active Inspections")
+
+        c2.metric("Peak Year of Active Inspections", 2024, border=True, help="60,517 Active Inspections")
+
+        c3.metric("Season with Lowest Active Inspections", "Winter", border=True, help="92,759 Active Inspections")
 
     st.divider()
 
@@ -231,45 +231,3 @@ def inspect_season():
 
         c2.subheader(f"Chart 6: Active Inspections in {selection} (2015-2025)", text_alignment="center")
         c2.altair_chart(v3_chart, height=600)
-
-
-
-    # # Container 3 - Boroughs + Seasons
-    # with st.container():
-    #     c1, c2 = st.columns(2, gap="large")
-    #     v3_chart, v3_df = stv.borough_season_chart()
-    #
-    #     c1.dataframe(v3_df, hide_index=True)
-    #     selection = c2.pills("Change the Season Below", SEASONS, selection_mode="single", default="Spring")
-    #     if selection:
-    #         c2.altair_chart(v3_df)
-
-
-# Section 4 - Borough & Season
-# def borough_season():
-#     st.header('Section 4: Breaking Down Boroughs by Season')
-#     seasons = ["Spring", "Summer", "Fall", "Winter"]
-#
-#     # Content Container
-#     with st.container():
-#         selection = st.pills("View Different Seasons Below", seasons, selection_mode="single", default="Spring")
-#         c1, c2 = st.columns(2, gap="large")
-#
-#         if selection:
-#             full_chart, filtered_chart, df = stv.borough_season_chart(selection)
-#         # Column 1
-#             c1.subheader("More Congestion, More Rats", text_alignment="center")
-#             c1.markdown("""
-#                 Although *Section 3* showcased that warmer seasons indicate more active rat inspections, it is true the rodents appear
-#                 **regardless** of the weather. Brooklyn, Manhattan, and the Bronx experience roughly **4 to 6 times** more active rat
-#                 inspections across all seasons compared to Queens. The size of Staten Island makes this comparison too large.
-#             """)
-#             c1.dataframe(df, row_height=50, hide_index=True)
-#             c1.caption("Table 4: Map Reduced Data for Chart 4", text_alignment="center")
-#         # Column 2
-#             c2.subheader(f"Chart 4: Active Inspections by Borough, {selection} (2015-2025)", text_alignment="center")
-#             c2.altair_chart(filtered_chart, use_container_width=True)
-#         else:
-#             c2.warning("Select Season to View Data")
-#
-#         st.altair_chart(full_chart, height=500, use_container_width=True)
