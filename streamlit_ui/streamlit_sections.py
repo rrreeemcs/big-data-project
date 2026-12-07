@@ -25,14 +25,20 @@ def introduction():
         some suggestions on handling the growing rat population.
         """)
 
-        c2.header("Data Overview", text_alignment="left")
-        c2.markdown("""
-        - **Dataset Name**: Rodent Inspection NYC Open Data
-        - **Link to Data**: https://data.cityofnewyork.us/Health/Rodent-Inspection/p937-wjvj/about_data
-        - **Dataset Creation Date**: November 23, 2015
-        - **Update Frequency**: Automated Daily
-        - **Dimensions**: 3.16 Million Rows x 24 Columns (each row = rodent inspection)
-        """)
+        # Column 2 - Data Overview & Important Terms
+        with c2.container():
+            c2.header("Data Overview", text_alignment="left")
+            c2.markdown("""
+            - **Dataset Name**: Rodent Inspection NYC Open Data
+            - **Link to Data**: https://data.cityofnewyork.us/Health/Rodent-Inspection/p937-wjvj/about_data
+            - **Dataset Creation Date**: November 23, 2015
+            - **Update Frequency**: Automated Daily
+            - **Dimensions**: 3.16 Million Rows x 24 Columns (each row = rodent inspection)\n
+            """)
+            c2.header("Important Terminology", text_alignment="left")
+            c2.markdown("""
+            - **Active Inspection:** A result is considered *active* if its RESULT field is one of the following; *Failed for Rat Activity* or *Failed for Rat Activity or Other Reason*
+            """)
 
     st.divider()
 
@@ -48,7 +54,6 @@ def key_findings():
         c3.metric("Season with Lowest Active Inspections", "Winter", border=True, help="92,759 Active Inspections")
 
     st.divider()
-
 
 # Section 1 - Active Inspections per Borough
 def inspect_borough():
@@ -75,7 +80,7 @@ def inspect_borough():
         chart, year_df, full_df = stv.inspect_borough_chart(year_select)
 
         c1.subheader(f"Chart 1: Total Active Inspections Per Borough ({year_select})", text_alignment="center")
-        c1.altair_chart(chart)
+        c1.altair_chart(chart, height='stretch')
 
         # Column 2 - description, map reduce steps, important metrics, and data for chart
         c2.subheader("From the Bronx to Brooklyn: Shifting Leader of Active Inspections", text_alignment="center")
@@ -96,24 +101,32 @@ def inspect_borough():
             new_c1, new_c2 = st.columns(2, gap="large")
             # Brooklyn Cumulative
             new_c1.metric(
-                "Brooklyn Active Inspections (Cumulative 2015-2025)",
-                sum(full_df[full_df['Borough'] == 'Brooklyn']['Active Inspections'])
+                "Brooklyn Active Inspections",
+                '146,347',
+                help="Cumulative Total From 2015-2025"
             )
             # Staten Island Cumulative
             new_c2.metric(
-                "Staten Island Active Inspections (Cumulative 2015-2025)",
-                sum(full_df[full_df['Borough'] == 'Staten Island']['Active Inspections'])
+                "Staten Island Active Inspections",
+                '2,533',
+                help="Cumulative Total From 2015-2025"
             )
         # Data for chart
-        c2.dataframe(year_df, row_height=50, hide_index=True)
+        c2.dataframe(
+            year_df,
+            row_height=50,
+            hide_index=True,
+            column_config={
+                "Year": st.column_config.NumberColumn("Year", format="%d"),
+                "Active Inspections": st.column_config.NumberColumn(
+                    "Active Inspections",
+                    format="localized"
+                )
+            }
+        )
         c2.caption(f"Table 1: Map Reduced Data for Chart 1 ({year_select})", text_alignment="center")
 
     st.divider()
-
-    # Container 2 - Map
-    with st.container(horizontal_alignment="center"):
-        c1, c2 = st.columns(2, gap="large")
-        c2.image(const.ZIP_MAP, alt="Top 5 Neighborhoods per NYC Borough with most active inspections")
 
 # Section 2 - Active Inspections Over Time
 def inspect_year():
@@ -126,23 +139,37 @@ def inspect_year():
         c1, c2 = st.columns(2, gap="large")
 
         # Column 1 - Table
-        c1.subheader("Active vs Not Active Inspections", text_alignment="center")
+        c1.subheader("Brooklyn Holds the Highest Active Inspection Rate", text_alignment="center")
         c1.markdown("""
-            something something something something
+            An *active inspection* is defined as a **failed inspection** due to rat activity and/or some other reason. *Total inspections* refer
+            to every inspection performed, **regardless** if they passed or failed. Manhattan, despite having the **most** total inspections from
+            2015 to 2025, had the **third highest** active inspection rate at 17.3%. Brooklyn had the second highest total inspections and **highest** active rate
+            at 20.8%. The Bronx held an active rate of 19%. Staten Island, once again, was seen at the bottom with a much lower active rate of 7.2%. These
+            suggest that a larger share of Brooklyn inspections result in **active** rodent findings compared to other boroughs.
         """)
-        c1.dataframe(v1_df, row_height=50, hide_index=True)
-        c1.caption("Table 2: Active Rates Per Borough", text_alignment="center")
+        c1.dataframe(
+            v1_df,
+            row_height=50,
+            hide_index=True,
+            column_config={
+                "Active Rate": st.column_config.NumberColumn(
+                    "Active Rate",
+                    format="%.1f%%"
+                )
+            }
+        )
+        c1.caption("Table 2: Active Rates Per Borough Calculated from Chart 2", text_alignment="center")
+        with c1.expander(label="Map Reduce Steps", expanded=True):
+            st.markdown("""
+                       **MAP:** For every inspection → key = borough, value = (1, is_active)\n
+                       - is_active = 1 if inspection active, 0 otherwise\n
+                       **REDUCE:** Sum both values per borough, then calculate active inspections / total inspections by borough (active_rate)\n
+                       **OUTPUT:** key = borough, value = (sum(1), sum(is_active), active_rate)\n
+                   """)
 
         # Column 2 - Chart
         c2.subheader("Chart 2: Active vs Not Active Inspections by Borough (2015-2025)", text_alignment="center")
-        c2.altair_chart(v1_chart, height=450)
-        with c2.expander(label="Map Reduce Steps", expanded=True):
-            st.markdown("""
-                **MAP:** For every inspection → key = borough, value = (1, is_active)\n
-                - is_active = 1 if inspection active, 0 otherwise\n
-                **REDUCE:** Sum both values per borough, then calculate active inspections / total inspections by borough (active_rate)\n
-                **OUTPUT:** key = borough, value = (sum(1), sum(is_active), active_rate)\n
-            """)
+        c2.altair_chart(v1_chart, height='stretch')
 
     st.divider()
 
@@ -155,18 +182,18 @@ def inspect_year():
             c1.subheader("Active Inspections Rebounded After 2020", text_alignment="center")
             c1.markdown("""
                 Active rat inspections were at their **lowest** (14,222) in 2020, likely due to COVID-19; this value
-                **quadrupled** to roughly 60,000 by 2022 and have stayed around this level since. The active rate, on the other hand,
+                **quadrupled** to roughly 60,000 from 2022 to 2024 before dropping in 2025. The active rate, on the other hand,
                 increased from **13.6% to 19.6%** between 2019 and 2020. It peaked at 28% in 2021 and has floated between
                 22% and 26% since. 
             """)
             with c1.container():
                 new_c1, new_c2 = st.columns(2, gap="large")
-                new_c1.metric("Most Inspections in a Year", 60517)
-                new_c2.metric("Highest Rate in a Year", 0.28)
+                new_c1.metric("Most Active Inspections in a Year", '60,517', help="Occurred in 2024")
+                new_c2.metric("Highest Active Rate in a Year", '28%', help="Occurred in 2021")
             c1.divider()
             # Chart
             c1.subheader("Chart 3: Active Inspection Totals & Rates (2015-2025)", text_alignment="center")
-            c1.altair_chart(v2_chart, height=600)
+            c1.altair_chart(v2_chart, height='stretch')
 
             # Column 2
             with c2.expander(label="Map Reduce Steps", expanded=True):
@@ -179,7 +206,19 @@ def inspect_year():
                         - **REDUCE:** Sum both values per year, then calculate active inspections / total inspections by borough (active_rate)\n
                         - **OUTPUT:** key = year, value = (sum(1), sum(is_active), active_rate)\n
                 """)
-            c2.dataframe(v2_df, height="content", row_height=50, hide_index=True)
+            c2.dataframe(
+                v2_df,
+                height="content",
+                row_height=50,
+                hide_index=True,
+                column_config={
+                    "Active Inspections": st.column_config.NumberColumn(format='localized'),
+                    "Active Rate": st.column_config.NumberColumn(
+                        "Active Rate",
+                        format="%.1f%%"
+                    )
+                }
+            )
             c2.caption("Table 3: Combined Data for Combo Chart 3", text_alignment="center")
 
 # Section 3 - Inspections per Season
@@ -231,3 +270,8 @@ def inspect_season():
 
         c2.subheader(f"Chart 6: Active Inspections in {selection} (2015-2025)", text_alignment="center")
         c2.altair_chart(v3_chart, height=600)
+
+# Section 4 - ZIP Code Map
+def zip_code_map():
+    st.header('Section 4: Zip Code Map')
+
