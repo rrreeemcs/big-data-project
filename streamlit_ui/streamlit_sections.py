@@ -80,7 +80,7 @@ def inspect_borough():
             value=2015,
             step=1
         )
-        chart, year_df, full_df = stv.inspect_borough_chart(year_select)
+        chart, year_df = stv.inspect_borough_chart(year_select)
 
         c1.subheader(f"Chart 1: Total Active Inspections Per Borough ({year_select})", text_alignment="center")
         c1.altair_chart(chart, height='stretch')
@@ -120,7 +120,6 @@ def inspect_borough():
             row_height=50,
             hide_index=True,
             column_config={
-                "Year": st.column_config.NumberColumn("Year", format="%d"),
                 "Active Inspections": st.column_config.NumberColumn(
                     "Active Inspections",
                     format="localized"
