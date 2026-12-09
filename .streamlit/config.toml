@@ -16,4 +16,4 @@ base = "light"
 primaryColor = "#1F4E79"
 textColor = "black"
 font = "serif"
-baseFontSize = 18
+baseFontSize = 15
