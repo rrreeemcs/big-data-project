@@ -1,16 +1,15 @@
-# Starter code for simple frontend
+# Big Data Project - app.py
+
+"""
+Hosts and runs the Streamlit UI frontend.
+Simply calls main and showcases all visualizations and analysis.
+"""
 
 # Imports
 import streamlit as st
 from streamlit_ui import streamlit_sections
 
-# Constants
-
 def configs():
-    """
-    Page configurations (title, project title, names, summary)
-    """
-
     # Configuration + Title
     st.set_page_config(layout="wide", page_title="NYC Rodent Inspection Analysis", page_icon="🐀")
     st.title("NYC Rodent Inspection Analysis: Map Reduce Approach")
@@ -23,19 +22,22 @@ def configs():
         **Professor:** Houwei Cao
         """
     )
-
     st.divider()
 
-if __name__ == "__main__":
+def run_app():
+    """
+    Runs the entirety of the Streamlit app.
+    Calls configs() and streamlit_sections functions -> carries the section breakdowns for each part of the project.
+    """
     configs()
-
     streamlit_sections.introduction()
     streamlit_sections.key_findings()
 
-    tab1, tab2, tab3 = st.tabs([
+    tab1, tab2, tab3, tab4 = st.tabs([
         'Borough Analysis',
         'Active Inspection Analysis',
         'Seasonal Analysis',
+        'ZIP Code Analysis',
     ]
     )
     with tab1:
@@ -44,4 +46,9 @@ if __name__ == "__main__":
         streamlit_sections.inspect_year()
     with tab3:
         streamlit_sections.inspect_season()
+    with tab4:
+        streamlit_sections.zip_code_map()
+
+if __name__ == "__main__":
+    run_app()
 
