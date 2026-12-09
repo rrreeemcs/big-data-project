@@ -1,4 +1,10 @@
-# Code for the Sections on Streamlit UI
+# Big Data Project - streamlit_sections.py
+
+"""
+Holds all the functions to create each section of the project
+(e.g. introduction() handles Overview, Data Overview, and Important Terminology)
+All functions called within app.py
+"""
 
 # Imports
 import streamlit as st
@@ -48,28 +54,25 @@ def key_findings():
         st.header("Key Findings")
         c1, c2, c3 = st.columns(3, gap="large")
         c1.metric("Borough with Most Cumulative Active Inspections", "Brooklyn", border=True, help="146,374 Active Inspections")
-
         c2.metric("Peak Year of Active Inspections", 2024, border=True, help="60,517 Active Inspections")
-
         c3.metric("Season with Lowest Active Inspections", "Winter", border=True, help="92,759 Active Inspections (22.64%)")
 
     st.divider()
 
-# Section 1 - Active Inspections per Borough
+# Section 1 - Borough Analysis
 def inspect_borough():
     """
-    Creates Section 1 for the streamlit app
-    Column 1 (LEFT): year slider + chart
-    Column 2 (RIGHT): description, map reduce steps, key metrics, dataframe
+    Creates Section 1: Borough Analysis
+    c1 (left column) = Chart of Total Inspections by Borough
+    c2 (right column) = Description, MapReduce, Metrics, Data
     :return: None
     """
     st.header('Section 1: Borough Analysis')
 
-    # Container 1 - Main Information
     with st.container():
         c1, c2 = st.columns(2, gap="large")
 
-        # Column 1 - year slider + chart
+        # Column 1 - Year Selector + Chart
         year_select = c1.slider(
             label="Drag to Change Year View",
             min_value=2015,
@@ -82,7 +85,7 @@ def inspect_borough():
         c1.subheader(f"Chart 1: Total Active Inspections Per Borough ({year_select})", text_alignment="center")
         c1.altair_chart(chart, height='stretch')
 
-        # Column 2 - description, map reduce steps, important metrics, and data for chart
+        # Column 2 - Description, MapReduce, Metrics, Data
         c2.subheader("From the Bronx to Brooklyn: Shifting Leader of Active Inspections", text_alignment="center")
         c2.markdown("""
             From 2015 to 2017, the **Bronx** had the most active rat inspections. **Brooklyn**, starting in 2018, has moved
@@ -111,7 +114,7 @@ def inspect_borough():
                 '2,533',
                 help="Cumulative Total From 2015-2025"
             )
-        # Data for chart
+        # Table 1: Data for Chart 1
         c2.dataframe(
             year_df,
             row_height=50,
@@ -128,6 +131,12 @@ def inspect_borough():
 
 # Section 2 - Active Inspections Over Time
 def inspect_year():
+    """
+    Creates Section 2: Active Inspection Analysis
+    Container 1 → Active vs. Not Active Inspections per Borough
+    Container 2 → Active Inspection Totals & Active Rate per Year Combo Chart
+    :return: None
+    """
     st.header('Section 2: Active Inspection Analysis')
     v1_chart, v1_df = stv.active_vs_not_chart()
     v2_chart, v2_df = stv.active_inspection_chart()
@@ -136,7 +145,7 @@ def inspect_year():
     with st.container():
         c1, c2 = st.columns(2, gap="large")
 
-        # Column 1 - Table
+        # Column 1 - Description, Table, MapReduce
         c1.subheader("Brooklyn Holds the Highest Active Inspection Rate", text_alignment="center")
         c1.markdown("""
             An *active inspection* is defined as a **failed inspection** due to rat activity and/or some other reason. *Total inspections* refer
@@ -168,15 +177,14 @@ def inspect_year():
         # Column 2 - Chart
         c2.subheader("Chart 2: Active vs Not Active Inspections by Borough (2015-2025)", text_alignment="center")
         c2.altair_chart(v1_chart, height='stretch')
-
     st.divider()
 
-    # Content Container 2 - Active Inspection Totals vs Rate
+    # Content Container 2 - Active Inspection Totals vs Rate Combo Chart
     with st.container():
         with st.container():
             c1, c2 = st.columns(2, gap="large")
 
-            # Column 1
+            # Column 1 - Description
             c1.subheader("Active Inspections Rebounded After 2020", text_alignment="center")
             c1.markdown("""
                 Active rat inspections were at their **lowest** (14,222) in 2020, likely due to COVID-19; this value
@@ -185,15 +193,16 @@ def inspect_year():
                 22% and 26% since. 
             """)
             with c1.container():
+                # Important Metrics
                 new_c1, new_c2 = st.columns(2, gap="large")
                 new_c1.metric("Most Active Inspections in a Year", '60,517', help="Occurred in 2024")
                 new_c2.metric("Highest Active Rate in a Year", '28%', help="Occurred in 2021")
             c1.divider()
-            # Chart
+            # Combo Chart
             c1.subheader("Chart 3: Active Inspection Totals & Rates (2015-2025)", text_alignment="center")
             c1.altair_chart(v2_chart, height='stretch')
 
-            # Column 2
+            # Column 2 - MapReduce & Table 3 for Combo Chart
             with c2.expander(label="Map Reduce Steps", expanded=True):
                 st.markdown("""
                     The data used for this section is a combination of the following:\n
@@ -221,17 +230,26 @@ def inspect_year():
 
 # Section 3 - Inspections per Season
 def inspect_season():
+    """
+    Creates Section 3: Seeasonal Analysis
+    Container 1 → Pie Chart for All Seasons
+    Container 2 → Full Bar Chart with All Seasons per Borough
+    Container 3 → Single Bar Chart with One Season per Borough (can change season)
+    :return: None
+    """
     st.header('Section 3: Seasonal Analysis')
     v1_chart, v1_df = stv.inspect_season_chart()
     v2_chart = stv.all_seasons_borough_chart()
 
-    # Container 1 - Seasons
+    # Container 1 - Seasons Only
     with st.container():
         c1, c2 = st.columns(2, gap="large")
 
+        # Column 1 - Pie Chart of Inspections per Season
         c1.subheader("Chart 4: Total Active Inspections by the Season (2015-2025)", text_alignment="center")
         c1.altair_chart(v1_chart, height='stretch')
 
+        # Column 2 - Description, MapReduce, Data for Pie Chart
         c2.subheader("Heightened Rat Inspections During Warmer Seasons", text_alignment="center")
         c2.markdown("""
             Active inspections were at their highest in the **warmer seasons**. Summer (June, July, August) had 108,998, 
@@ -258,10 +276,9 @@ def inspect_season():
                 )
             })
         c2.caption("Table 4: Calculated Totals of Active Inspections per Season for Chart 4", text_alignment="center")
-
     st.divider()
 
-    # Container 2 - All Seasons + Borough Grouped Bar
+    # Container 2 - Every Season by Borough (just a chart)
     with st.container():
         st.subheader("Chart 5: Active Inspections per Borough in each Season (2015-2025)", text_alignment="center")
         st.altair_chart(v2_chart)
@@ -269,9 +286,11 @@ def inspect_season():
 
     st.divider()
 
-    # Container 3 - Single Seasons per Borough
+    # Container 3 - One Season by Borough
     with st.container():
         c1, c2 = st.columns(2, gap="large")
+
+        # Column 1 - Description, Season Selector, Data
         c1.subheader("Brooklyn Leads Across All Seasons", text_alignment="center")
         c1.markdown("""
             For **every season**, Brooklyn had the most active inspections, followed by Manhattan and the Bronx. This 
@@ -282,8 +301,6 @@ def inspect_season():
             
             **Larger boroughs** (Brooklyn, Bronx, and Manhattan) have steeper changes in active inspections based on the season. The Bronx changes the most
             with a **19% decrease** in active inspections from Summer to Winter. This is followed by Manhattan at roughly 16% and Brooklyn, 13%. Queens changes little (under 10%).\n
-            
-            
         """)
         selection = c1.pills("Change the Season Below", const.SEASONS, selection_mode="single", default="Spring")
         if selection:
@@ -303,6 +320,7 @@ def inspect_season():
         )
         c1.caption(f"Table 5: Map Reduced Data, Current Season: {selection}", text_alignment="center")
 
+        # Column 2 - Chart
         c2.subheader(f"Chart 6: Active Inspections in {selection} (2015-2025)", text_alignment="center")
         c2.altair_chart(v3_chart, height='stretch')
 
@@ -329,6 +347,3 @@ def zip_code_map():
                 )
             }
         )
-
-
-

@@ -1,4 +1,10 @@
-# CONSTANTS
+# Big Data Project - constants.py
+
+"""
+Holds data for any constants used in the project.
+(e.g. BASE_BAR_COLOR for Chart 1 Bar Graph)
+(e.g. COMBO_BAR_COLOR for Chart 3 Bar; COMBO_LINE_COLOR for Chart 3 Line in combo chart)
+"""
 
 # Colors
 BASE_BAR_COLOR = '#1F4E79'
